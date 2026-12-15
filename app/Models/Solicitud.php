@@ -43,18 +43,18 @@ class Solicitud extends Model
     public function colorPrioridad(): string
     {
         return match ($this->prioridad) {
-            'alta' => 'bg-red-100 text-red-700 ring-red-200',
-            'baja' => 'bg-slate-100 text-slate-600 ring-slate-200',
-            default => 'bg-amber-100 text-amber-700 ring-amber-200',
+            'alta' => 'border-red-200 bg-red-50 text-red-700',
+            'baja' => 'border-neutral-200 bg-neutral-50 text-neutral-600',
+            default => 'border-amber-200 bg-amber-50 text-amber-700',
         };
     }
 
     public function colorEstado(): string
     {
         return match ($this->estado) {
-            'respondida' => 'bg-emerald-100 text-emerald-700 ring-emerald-200',
-            'en_proceso' => 'bg-sky-100 text-sky-700 ring-sky-200',
-            default => 'bg-violet-100 text-violet-700 ring-violet-200',
+            'respondida' => 'border-emerald-200 bg-emerald-50 text-emerald-700',
+            'en_proceso' => 'border-sky-200 bg-sky-50 text-sky-700',
+            default => 'border-violet-200 bg-violet-50 text-violet-700',
         };
     }
 
@@ -74,5 +74,15 @@ class Solicitud extends Model
             'negativo' => '😟',
             default => '😐',
         };
+    }
+
+    public function iniciales(): string
+    {
+        return collect(explode(' ', trim($this->contacto?->nombre ?? '?')))
+            ->filter()
+            ->reject(fn ($p) => str_ends_with($p, '.'))
+            ->take(2)
+            ->map(fn ($p) => mb_strtoupper(mb_substr($p, 0, 1)))
+            ->implode('');
     }
 }

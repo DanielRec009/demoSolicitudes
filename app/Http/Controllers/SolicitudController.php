@@ -40,8 +40,14 @@ class SolicitudController extends Controller
             'tiempo_ahorrado' => $this->formatoTiempo($total * Solicitud::MINUTOS_MANUALES),
         ];
 
-        $areas = Area::withCount(['solicitudes as pendientes_count' => fn ($q) => $q->where('estado', '!=', 'respondida')])
-            ->orderBy('nombre')
+        $stats['tasa_respuesta'] = $total ? round($stats['respondidas'] / $total * 100) : 0;
+        $stats['con_ia'] = Solicitud::where('procesado_por', 'ia')->count();
+
+        $areas = Area::withCount([
+            'solicitudes',
+            'solicitudes as pendientes_count' => fn ($q) => $q->where('estado', '!=', 'respondida'),
+        ])
+            ->orderByDesc('solicitudes_count')
             ->get();
 
         return view('solicitudes.index', compact('solicitudes', 'stats', 'areas', 'filtros'));
