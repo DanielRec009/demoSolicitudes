@@ -35,7 +35,7 @@ Elige el proveedor en `.env` con `IA_PROVEEDOR`:
 ```env
 IA_PROVEEDOR=gemini
 GEMINI_API_KEY=tu-clave
-GEMINI_MODEL=gemini-flash-latest
+GEMINI_MODEL=gemini-flash-lite-latest
 ```
 
 **Ollama (gratis, sin internet).** Instala Ollama, corre `ollama pull llama3.2` y deja Ollama abierto.
